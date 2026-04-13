@@ -17,10 +17,13 @@ Let’s say you want to build a school result system
 
 ***work flow***:
 
-- Admin creates student
-- Teacher enters scores
-- System calculates grades
-- Student views result
+1. Admin creates student
+2. System stores student in database
+3. Teacher logs in
+4. Teacher submits scores
+5. System validates scores
+6. System calculates grade
+7. Student views result
 
 Now everything becomes clear:
 
@@ -91,7 +94,7 @@ Workflow thinking forces you to ask:
 
 ---
 
-#### More Examples
+### More Examples
 
 
 Let’s say you want to build a school result system
@@ -119,12 +122,47 @@ You usually get:
 - rewriting features later
 
 
-##### 🧭 Real developer approach (how pros do it)
+#### User Login Workflow
+
+##### Steps
+1. User sends POST /login with email & password
+2. Server validates input
+3. Server queries database for user
+4. If user not found → return 404 response
+5. If found → continue
+6. If correct → generate token
+7. Send response with token
+
+*👉 Always think:
+input → process → output*
+
+##### Edge Cases
+- Missing email or password
+- Wrong password
+- User not found
+
+##### Notes
+- Use bcrypt for password hashing
+- Use JWT for authentication
+---
+#### 🔄 Mapping Workflow to Code (Express Example)
+
+POST /login
+→ validate input (middleware)
+→ check user (controller)
+→ compare password (service)
+→ generate token (service)
+→ send response (controller)
+
+---
+
+#### 🧭 Real developer approach (how pros do it)
 
 Before coding:
 
 - Understand workflow (VERY IMPORTANT)
-- Draw it (sometimes diagram); use [DRAW IO](www.draw.io) 
+- Draw : use Use draw.io (https://www.draw.io)
 - Define data structure
 - Plan API routes
 - Then start coding
+
